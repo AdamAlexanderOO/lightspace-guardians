@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>LIGHTSPACE — Guardian Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#070b14;--panel:#101827;--line:#24334a;--cyan:#64e7ff;--muted:#91a4bb;--text:#edf7ff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;min-height:100svh;min-height:100dvh;background:radial-gradient(ellipse at 50% -20%,#172b48 0,#070b14 55%);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overscroll-behavior:none}
+body{min-height:100vh;min-height:100svh;min-height:100dvh;padding:clamp(12px,3vw,30px);padding-top:max(clamp(12px,3vw,30px),env(safe-area-inset-top,0px));padding-right:max(clamp(12px,3vw,30px),env(safe-area-inset-right,0px));padding-bottom:max(clamp(12px,3vw,30px),env(safe-area-inset-bottom,0px));padding-left:max(clamp(12px,3vw,30px),env(safe-area-inset-left,0px))}
+.app{max-width:1120px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 18px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #5adff0;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-weight:900;box-shadow:0 0 24px #4bdff033,inset 0 0 15px #4bdff01c;letter-spacing:-2px}
+.eyebrow{font-size:10px;letter-spacing:.24em;color:var(--cyan);font-weight:800}.brand h1{font-size:18px;letter-spacing:.12em;margin:2px 0 0}.tag{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:11px;white-space:nowrap}
+.intro{margin:0 0 16px}.intro h2{font-size:clamp(22px,4vw,34px);line-height:1.1;margin:0 0 7px;letter-spacing:-.04em}.intro p{margin:0;color:var(--muted);max-width:700px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}
+.viewer{position:relative;min-height:520px;height:min(68vh,68dvh,690px);background:radial-gradient(ellipse at 50% 55%,#17304a 0,#0b1422 45%,#080e19 78%);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 70px #0007;touch-action:none;overscroll-behavior:contain}
+#stage{position:absolute;inset:0;touch-action:none}#stage canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;touch-callout:none;-webkit-touch-callout:none}
+.hud{position:absolute;z-index:2;pointer-events:none}.top-left{top:17px;left:18px}.top-right{top:17px;right:18px;text-align:right}.bottom-left{bottom:16px;left:18px}.bottom-right{bottom:16px;right:18px;text-align:right}
+.hud-label{font-size:9px;letter-spacing:.2em;color:#83b6c8}.hud-value{font-size:12px;color:#eafaff;margin-top:3px}.live{display:inline-flex;align-items:center;gap:6px;color:#a4f5d0;font-size:10px;letter-spacing:.12em}.dot{width:6px;height:6px;border-radius:50%;background:#62f3b0;box-shadow:0 0 10px #62f3b0}
+.loader{position:absolute;z-index:3;inset:0;display:grid;place-items:center;background:#07101dcc;backdrop-filter:blur(5px);transition:opacity .3s}.loader.hidden{opacity:0;pointer-events:none;visibility:hidden}.load-inner{text-align:center;width:min(260px,80%)}.spinner{width:34px;height:34px;border:2px solid #29445b;border-top-color:var(--cyan);border-radius:50%;margin:0 auto 13px;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.load-title{font-weight:700}.load-sub{font-size:11px;color:var(--muted);margin-top:5px}
+.side{display:flex;flex-direction:column;gap:12px}.panel{background:linear-gradient(145deg,#121e2e,#0c1421);border:1px solid var(--line);border-radius:16px;padding:15px}.panel h3{font-size:11px;letter-spacing:.16em;color:#a9c3d8;margin:0 0 12px}
+select,button{font:inherit}select{width:100%;background:#08111e;border:1px solid #30435b;color:var(--text);border-radius:10px;padding:12px;outline:none}select:focus,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.model-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.stat{background:#0a1320;border:1px solid #1e3045;border-radius:10px;padding:10px}.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:.1em}.stat strong{display:block;font-size:14px;margin-top:3px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{border:1px solid #2b4058;background:#142338;color:var(--text);padding:11px 8px;border-radius:10px;cursor:pointer;font-size:12px}.actions button.primary{background:linear-gradient(120deg,#1a6478,#17445b);border-color:#3b9db1}.actions button:active{transform:translateY(1px)}
+.anim-list{display:flex;flex-wrap:wrap;gap:6px}.anim{font-size:10px;color:#8ea7bc;border:1px solid #293b50;padding:5px 8px;border-radius:99px;background:transparent;color:inherit;cursor:pointer}.anim.active{color:#a9f4ff;border-color:#4aaabe;background:#123143}
+.note{font-size:11px;color:var(--muted);margin:10px 0 0}.status{font-size:11px;color:#a8c1d6;min-height:30px;overflow-wrap:anywhere}.source{font-size:10px;color:#7e9bb4;overflow-wrap:anywhere}.source a{color:#8feaff}
+footer{display:flex;justify-content:space-between;gap:12px;color:#69839a;font-size:10px;margin:13px 3px 0}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.viewer{height:56vh;height:56dvh;min-height:390px}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}}
+@media(max-width:480px){body{padding:12px;padding-top:max(12px,env(safe-area-inset-top,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-bottom:max(12px,env(safe-area-inset-bottom,0px));padding-left:max(12px,env(safe-area-inset-left,0px))}.tag{display:none}.side{grid-template-columns:1fr}.side .panel:first-child{grid-column:auto}.viewer{min-height:390px;height:54vh;height:54dvh}.brand h1{font-size:15px}select,button{font-size:16px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="mark">L</div><div><div class="eyebrow">LIGHT PROTOCOL</div><h1>LIGHTSPACE / GUARDIAN LAB</h1></div></div>
+ <div class="tag">PROOF OF CONCEPT · BUILD 02</div>
+</header>
+<section class="intro"><h2>Guardian deployment interface</h2><p>A lightweight, browser-based preview of your eight game-ready Guardians, plus the earlier TRELLIS Hero and Lumina models. Select a character, inspect the model in 3D and play its embedded animation clips.</p></section>
+<div class="layout">
+ <section class="viewer" aria-label="3D Guardian viewer">
+  <div id="stage"></div>
+  <div class="hud top-left"><div class="hud-label">HOLOGRAPHIC VIEWPORT</div><div class="hud-value" id="hudName">STORM / GUARDIAN</div></div>
+  <div class="hud top-right"><div class="live"><i class="dot"></i> ASSET LINK ONLINE</div><div class="hud-value" id="hudSource">TRELLIS · GAME-READY</div></div>
+  <div class="hud bottom-left"><div class="hud-label">LIGHTSPACE ASSET STREAM</div><div class="hud-value" id="hudTriangles">TRIANGLES · —</div></div>
+  <div class="hud bottom-right"><div class="hud-label">INTERACTION</div><div class="hud-value" id="hudInteract">DRAG TO ORBIT · SCROLL TO ZOOM</div></div>
+  <div class="loader" id="loader"><div class="load-inner"><div class="spinner"></div><div class="load-title" id="loadTitle">Initialising Guardian Lab</div><div class="load-sub" id="loadSub">Preparing 3D renderer…</div></div></div>
+ </section>
+ <aside class="side">
+  <section class="panel">
+   <h3>01 / SELECT GUARDIAN</h3>
+   <select id="guardian">
+    <optgroup label="Game-ready Guardians">
+     <option value="storm">Storm — TRELLIS</option><option value="shadow">Shadow — TRELLIS</option><option value="quantum">Quantum — TRELLIS</option><option value="dusk">Dusk — Creator v17</option><option value="nexus">Nexus — Creator v17</option><option value="light">Light — Creator v17</option><option value="prism">Prism — Creator v17</option><option value="solenne">Solenne — Creator v17</option>
+    </optgroup>
+    <optgroup label="Earlier TRELLIS">
+     <option value="hero">Hero — earlier TRELLIS</option><option value="hero-v5">Hero v5 — earlier TRELLIS</option><option value="lumina">Lumina — earlier TRELLIS</option><option value="lumina-v5">Lumina v5 — earlier TRELLIS</option>
+    </optgroup>
+   </select>
+   <div class="model-meta"><div class="stat"><small>POLYGON COUNT</small><strong id="triCount">16,790</strong></div><div class="stat"><small>ANIMATION CLIPS</small><strong id="clipCount">4</strong></div><div class="stat"><small>RIG STATUS</small><strong id="rigStatus">RIGGED</strong></div><div class="stat"><small>ASSET FORMAT</small><strong>GLB / GLTF</strong></div></div>
+   <p class="note">Uses the compressed game-ready files from your public GitHub repository. Earlier TRELLIS Hero and Lumina models are included from <code>trellis-earlier/</code>.</p>
+  </section>
+  <section class="panel">
+   <h3>02 / ANIMATION CONTROL</h3>
+   <div class="actions"><button class="primary" id="playBtn">▶ Play / Pause</button><button id="stopBtn">■ Stop</button></div>
+   <div class="anim-list" id="animList" style="margin-top:11px"><span class="anim">Idle</span><span class="anim">Walk</span><span class="anim">Run</span><span class="anim">Attack</span></div>
+   <p class="note">Animation names are read from each GLB. Select a clip to play it. Clips start automatically when a model includes them.</p>
+  </section>
+  <section class="panel">
+   <h3>03 / ASSET STATUS</h3>
+   <div class="status" id="status">Waiting for renderer…</div>
+   <div class="source" style="margin-top:9px">SOURCE: <a href="https://github.com/AdamAlexanderOO/lightspace-guardians" target="_blank" rel="noopener">lightspace-guardians</a></div>
+  </section>
+ </aside>
+</div>
+<footer><span>LIGHTSPACE · GUARDIAN CHARACTER PREVIEW</span><span>Original assets remain hosted in your GitHub repository</span></footer>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const RAW_BASES=[
+ 'https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/',
+ 'https://cdn.jsdelivr.net/gh/AdamAlexanderOO/lightspace-guardians@main/'
+];
+const models={
+ storm:{file:'game-ready/storm.glb',tri:16790,source:'TRELLIS · GAME-READY',rig:'RIGGED'},
+ shadow:{file:'game-ready/shadow.glb',tri:12411,source:'TRELLIS · GAME-READY',rig:'RIGGED'},
+ quantum:{file:'game-ready/quantum.glb',tri:6458,source:'TRELLIS · GAME-READY',rig:'RIGGED'},
+ dusk:{file:'game-ready/dusk.glb',tri:26250,source:'CREATOR v17 · GAME-READY',rig:'RIGGED'},
+ nexus:{file:'game-ready/nexus.glb',tri:26239,source:'CREATOR v17 · GAME-READY',rig:'RIGGED'},
+ light:{file:'game-ready/light.glb',tri:26249,source:'CREATOR v17 · GAME-READY',rig:'RIGGED'},
+ prism:{file:'game-ready/prism.glb',tri:26250,source:'CREATOR v17 · GAME-READY',rig:'RIGGED'},
+ solenne:{file:'game-ready/solenne.glb',tri:26248,source:'CREATOR v17 · GAME-READY',rig:'RIGGED'},
+ hero:{file:'trellis-earlier/hero_trellis_rigged.glb',tri:16104,source:'TRELLIS · EARLIER HERO',rig:'RIGGED'},
+ 'hero-v5':{file:'trellis-earlier/hero_trellis_v5_rigged.glb',tri:11928,source:'TRELLIS · EARLIER HERO v5',rig:'RIGGED'},
+ lumina:{file:'trellis-earlier/lumina_trellis_rigged.glb',tri:12103,source:'TRELLIS · EARLIER LUMINA',rig:'RIGGED'},
+ 'lumina-v5':{file:'trellis-earlier/lumina_trellis_v5_rigged.glb',tri:12379,source:'TRELLIS · EARLIER LUMINA v5',rig:'RIGGED'}
+};
+const stage=document.querySelector('#stage'), loaderEl=document.querySelector('#loader'), statusEl=document.querySelector('#status');
+const isTouch=('ontouchstart' in window)||(navigator.maxTouchPoints||0)>0||matchMedia('(pointer:coarse)').matches;
+document.querySelector('#hudInteract').textContent=isTouch?'DRAG TO ORBIT · PINCH TO ZOOM':'DRAG TO ORBIT · SCROLL TO ZOOM';
+const scene=new THREE.Scene();scene.background=null;
+const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(0,1.5,5.2);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+renderer.domElement.style.touchAction='none';stage.appendChild(renderer.domElement);
+renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();setStatus('WebGL context was lost. Reload the page to continue.');showLoader('Renderer paused','WebGL context lost — reload to resume.')});
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=1.6;controls.maxDistance=9;controls.target.set(0,1,0);controls.enablePan=true;controls.touchAction='none';
+scene.add(new THREE.HemisphereLight(0xb8eaff,0x172235,2.1));
+const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(3,5,4);scene.add(key);
+const rim=new THREE.DirectionalLight(0x39cfff,2.6);rim.position.set(-4,2,-3);scene.add(rim);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(2.1,64),new THREE.MeshBasicMaterial({color:0x15364c,transparent:true,opacity:.22,side:THREE.DoubleSide}));floor.rotation.x=-Math.PI/2;floor.position.y=-.015;scene.add(floor);
+const ring=new THREE.Mesh(new THREE.RingGeometry(1.7,1.72,96),new THREE.MeshBasicMaterial({color:0x53dfff,transparent:true,opacity:.58,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=0;scene.add(ring);
+const grid=new THREE.GridHelper(12,36,0x27516b,0x193247);grid.position.y=-.025;grid.material.transparent=true;grid.material.opacity=.28;scene.add(grid);
+let current=null,mixer=null,actions=[],activeAction=null,clock=new THREE.Clock(),loadToken=0;
+const gltfLoader=new GLTFLoader();gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(w,h,false)}
+new ResizeObserver(resize).observe(stage);
+window.addEventListener('resize',resize,{passive:true});
+window.addEventListener('orientationchange',()=>setTimeout(resize,250));
+if(window.visualViewport){visualViewport.addEventListener('resize',resize,{passive:true})}
+resize();
+function showLoader(title,sub){loaderEl.classList.remove('hidden');document.querySelector('#loadTitle').textContent=title;document.querySelector('#loadSub').textContent=sub}
+function hideLoader(){loaderEl.classList.add('hidden')}
+function disposeObject(obj){obj.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material){for(const m of (Array.isArray(n.material)?n.material:[n.material])){for(const v of Object.values(m))if(v&&v.isTexture)v.dispose();m.dispose()}}})}
+function setStatus(t){statusEl.textContent=t}
+function countTriangles(root){let t=0;root.traverse(n=>{if(!n.isMesh||!n.geometry)return;const g=n.geometry,idx=g.index,pos=g.attributes.position;if(idx)t+=idx.count/3;else if(pos)t+=pos.count/3});return Math.round(t)}
+function computeAccurateBox(root){
+ const box=new THREE.Box3(),vertex=new THREE.Vector3(),skinned=new THREE.Vector3(),temp=new THREE.Vector3();
+ const bindMatrix=new THREE.Matrix4(),boneMatrix=new THREE.Matrix4(),tmpBox=new THREE.Box3();
+ root.updateMatrixWorld(true);
+ root.traverse(node=>{
+  const geom=node.geometry;if(!node.isMesh||!geom||!geom.attributes.position)return;
+  if(node.isSkinnedMesh&&node.skeleton&&geom.attributes.skinIndex&&geom.attributes.skinWeight){
+   node.skeleton.update();bindMatrix.copy(node.bindMatrix);
+   const pos=geom.attributes.position,si=geom.attributes.skinIndex,sw=geom.attributes.skinWeight,inv=node.skeleton.boneInverses,bones=node.skeleton.bones;
+   const step=pos.count>40000?3:1;
+   for(let i=0;i<pos.count;i+=step){
+    vertex.fromBufferAttribute(pos,i).applyMatrix4(bindMatrix);skinned.set(0,0,0);
+    for(let j=0;j<4;j++){const weight=sw.getComponent(i,j);if(!weight)continue;const idx=si.getComponent(i,j);if(!bones[idx])continue;boneMatrix.multiplyMatrices(bones[idx].matrixWorld,inv[idx]);temp.copy(vertex).applyMatrix4(boneMatrix).multiplyScalar(weight);skinned.add(temp)}
+    box.expandByPoint(skinned);
+   }
+  }else{if(!geom.boundingBox)geom.computeBoundingBox();tmpBox.copy(geom.boundingBox).applyMatrix4(node.matrixWorld);box.union(tmpBox)}
+ });
+ return box;
+}
+function fitAndFrame(obj){
+ obj.position.set(0,0,0);obj.rotation.set(0,0,0);obj.scale.set(1,1,1);obj.updateMatrixWorld(true);
+ if(mixer)mixer.update(0);
+ let box=computeAccurateBox(obj);if(box.isEmpty())box=new THREE.Box3().setFromObject(obj);
+ const size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+ const maxDim=Math.max(size.x,size.y,size.z)||1,scale=2.65/maxDim;
+ obj.scale.setScalar(scale);
+ obj.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);
+ obj.updateMatrixWorld(true);
+ if(mixer)mixer.update(0);
+ let fbox=computeAccurateBox(obj);if(fbox.isEmpty())fbox=new THREE.Box3().setFromObject(obj);
+ const fsize=fbox.getSize(new THREE.Vector3()),fcenter=fbox.getCenter(new THREE.Vector3());
+ const fmax=Math.max(fsize.x,fsize.y,fsize.z)||1;
+ const fit=fmax/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov)*0.5));
+ const dist=fit*1.4;
+ controls.target.copy(fcenter);
+ camera.position.set(fcenter.x,fcenter.y+fsize.y*0.04,fcenter.z-dist);
+ camera.near=Math.max(0.05,dist/80);camera.far=Math.max(50,dist*20);camera.updateProjectionMatrix();
+ controls.minDistance=Math.max(0.6,fmax*0.45);controls.maxDistance=Math.max(9,fmax*8);controls.update();
+ return {size,fsize};
+}
+function playClip(index){if(!mixer||!actions.length)return;actions.forEach(a=>a.stop());activeAction=actions[index];activeAction.reset().fadeIn(.18).play();document.querySelectorAll('.anim').forEach((el,i)=>el.classList.toggle('active',i===index));document.querySelector('#playBtn').textContent='Ⅱ Pause'}
+function urlFor(file,baseIndex){return RAW_BASES[baseIndex]+file}
+function loadGuardian(name,baseIndex=0){
+ const token=++loadToken,meta=models[name];
+ if(!meta){setStatus('Unknown model: '+name);hideLoader();return}
+ showLoader('Loading '+name.toUpperCase(),'Fetching GLB…');setStatus('Downloading '+meta.file+'…');
+ document.querySelector('#guardian').value=name;document.querySelector('#hudName').textContent=name.toUpperCase()+' / GUARDIAN';document.querySelector('#hudSource').textContent=meta.source;document.querySelector('#triCount').textContent=meta.tri.toLocaleString();document.querySelector('#hudTriangles').textContent='TRIANGLES · '+meta.tri.toLocaleString();document.querySelector('#rigStatus').textContent=meta.rig;
+ const url=urlFor(meta.file,baseIndex);
+ gltfLoader.load(url,gltf=>{
+  if(token!==loadToken){disposeObject(gltf.scene);return}
+  if(current){scene.remove(current);disposeObject(current)}
+  current=gltf.scene;
+  current.traverse(n=>{if(n.isMesh){n.castShadow=false;n.receiveShadow=false;if(n.material){n.material.envMapIntensity=1.1;n.material.needsUpdate=true}}});
+  scene.add(current);
+  const tris=countTriangles(current);
+  document.querySelector('#triCount').textContent=tris.toLocaleString();
+  document.querySelector('#hudTriangles').textContent='TRIANGLES · '+tris.toLocaleString();
+  mixer=gltf.animations.length?new THREE.AnimationMixer(current):null;actions=mixer?gltf.animations.map(c=>mixer.clipAction(c)):[];activeAction=null;document.querySelector('#clipCount').textContent=String(actions.length);
+  const list=document.querySelector('#animList');list.innerHTML='';
+  if(actions.length){gltf.animations.forEach((clip,i)=>{const b=document.createElement('button');b.type='button';b.className='anim';b.textContent=clip.name||('Clip '+(i+1));b.addEventListener('click',()=>playClip(i));list.appendChild(b)});const idle=gltf.animations.findIndex(c=>/idle/i.test(c.name||''));playClip(idle>=0?idle:0)}
+  else{list.textContent='No embedded clips';document.querySelector('#playBtn').textContent='▶ Play'}
+  const framed=fitAndFrame(current);
+  setStatus('Loaded successfully · '+framed.size.x.toFixed(2)+' × '+framed.size.y.toFixed(2)+' × '+framed.size.z.toFixed(2)+' model units · '+actions.length+' clips');
+  hideLoader();
+  resize();
+ },xhr=>{if(token===loadToken&&xhr.total){document.querySelector('#loadSub').textContent=Math.round(xhr.loaded/xhr.total*100)+'% downloaded'}},err=>{
+  if(token!==loadToken)return;
+  console.error(err);
+  if(baseIndex+1<RAW_BASES.length){setStatus('Retrying from a backup CDN…');loadGuardian(name,baseIndex+1);return}
+  setStatus('Could not load model. Check your connection and try again.');
+  document.querySelector('#loadSub').textContent='Model download failed — try selecting it again.';
+  hideLoader();
+ });
+}
+document.querySelector('#guardian').addEventListener('change',e=>loadGuardian(e.target.value));
+document.querySelector('#playBtn').addEventListener('click',()=>{if(!activeAction){if(actions.length)playClip(0);return}if(activeAction.paused){activeAction.paused=false;document.querySelector('#playBtn').textContent='Ⅱ Pause'}else{activeAction.paused=true;document.querySelector('#playBtn').textContent='▶ Resume'}});
+document.querySelector('#stopBtn').addEventListener('click',()=>{if(mixer)mixer.stopAllAction();document.querySelectorAll('.anim').forEach(x=>x.classList.remove('active'));document.querySelector('#playBtn').textContent='▶ Play'});
+function animate(){requestAnimationFrame(animate);const dt=clock.getDelta();if(mixer)mixer.update(dt);if(current&&!controls.enabled)current.rotation.y+=dt*.2;controls.update();ring.rotation.z+=dt*.12;renderer.render(scene,camera)}
+animate();
+loadGuardian('storm');
+</script>
+</body>
+</html>
