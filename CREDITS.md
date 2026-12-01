@@ -2,7 +2,7 @@
 
 ## TRELLIS
 
-[TRELLIS](https://github.com/microsoft/TRELLIS) (Microsoft, and community Hugging Face spaces used for some image-to-3D runs) is licensed under the MIT License. Storm, Shadow, and Quantum raw meshes in `trellis/` and their game-ready rigged versions in `trellis/game-ready/` (also copied as `game-ready/storm.glb`, `game-ready/shadow.glb`, and `game-ready/quantum.glb`) were produced with TRELLIS.
+[TRELLIS](https://github.com/microsoft/TRELLIS) (Microsoft, and community Hugging Face spaces used for some image-to-3D runs) is licensed under the MIT License. Storm, Shadow, and Quantum raw meshes in `trellis/` and their game-ready rigged versions in `trellis/game-ready/` (also copied as `game-ready/storm.glb`, `game-ready/shadow.glb`, and `game-ready/quantum.glb`) were produced with TRELLIS. The earlier Hero and Lumina scans in `trellis-earlier/` were also produced with TRELLIS and then rigged in Blender.
 
 ## TripoSR
 

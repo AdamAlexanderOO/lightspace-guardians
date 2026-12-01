@@ -2,7 +2,7 @@
 
 Private-origin character models for Daniel Alexander's LIGHT / Coda work, published here so they are easy to open from ChatGPT, three.js, or Blender.
 
-All files are **GLB** (glTF 2.0 binary), each well under GitHub's 100 MB file limit. There are eight Guardians: Storm, Shadow, Quantum, Dusk, Nexus, Light, Prism, and Solenne.
+All files are **GLB** (glTF 2.0 binary), each well under GitHub's 100 MB file limit. There are eight Guardians: Storm, Shadow, Quantum, Dusk, Nexus, Light, Prism, and Solenne. The repo also includes earlier TRELLIS Hero and Lumina models under `trellis-earlier/`.
 
 **Repository:** https://github.com/AdamAlexanderOO/lightspace-guardians
 
@@ -14,6 +14,7 @@ All files are **GLB** (glTF 2.0 binary), each well under GitHub's 100 MB file li
 | `game-ready/` | The Coda production GLBs (`coda_*.glb`): rigged, with Attack / Idle / Run / Walk clips, meshopt-compressed. Storm, Shadow, and Quantum are TRELLIS-based; the other five are v17-based |
 | `trellis/` | Raw TRELLIS meshes for Storm, Shadow, and Quantum (the three TRELLIS runs that finished) |
 | `trellis/game-ready/` | The same three, rigged and compressed for the Coda game (identical to `game-ready/storm.glb`, `game-ready/shadow.glb`, and `game-ready/quantum.glb`) |
+| `trellis-earlier/` | Earlier TRELLIS Hero and Lumina rigged scans (including v5), copied from lightspace-3d; not previously on GitHub. Rigged, no animation clips |
 | `previews/` | Front and three-quarter renders for every Guardian, TRELLIS comparison renders, and contact sheets |
 | `refs/` | Source reference photos and cropped key art |
 
@@ -22,7 +23,7 @@ All files are **GLB** (glTF 2.0 binary), each well under GitHub's 100 MB file li
 - **ChatGPT / code:** download a GLB from the raw URLs in the tables below (or from `https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/<path>`).
 - **three.js:** `new GLTFLoader().load(url, (gltf) => { scene.add(gltf.scene); })`. Game-ready files expose clips on `gltf.animations` named `Attack`, `Idle`, `Run`, and `Walk`.
 - **Blender:** File → Import → glTF 2.0 (`.glb`). Game-ready armatures use a Mixamo-style bone hierarchy (67–73 bones). Raw v17 files have a simple 16-bone skin in bind pose only. Raw TRELLIS files are static, unrigged meshes.
-- Prefer `game-ready/` (or `trellis/game-ready/` for the TRELLIS three) for in-engine use. Prefer `v17/` or `trellis/` when you want the unmodified source mesh.
+- Prefer `game-ready/` (or `trellis/game-ready/` for the TRELLIS three) for in-engine use. Prefer `v17/` or `trellis/` when you want the unmodified source mesh. The earlier Hero/Lumina files in `trellis-earlier/` are rigged in Blender but have no animation clips.
 
 Credits: [TRELLIS](https://github.com/microsoft/TRELLIS) (MIT, Microsoft) and [TripoSR](https://github.com/VAST-AI-Research/TripoSR) (MIT). See [CREDITS.md](CREDITS.md). No Meshy-generated GLBs are included.
 
@@ -67,6 +68,17 @@ Credits: [TRELLIS](https://github.com/microsoft/TRELLIS) (MIT, Microsoft) and [T
 | Storm | `trellis/game-ready/storm.glb` | 16,790 | 875 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda (same file as game-ready/storm.glb) | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [trellis/game-ready/storm.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/trellis/game-ready/storm.glb) |
 | Shadow | `trellis/game-ready/shadow.glb` | 12,411 | 733 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda (same file as game-ready/shadow.glb) | Yes (73-bone, clips: Attack, Idle, Run, Walk) | [trellis/game-ready/shadow.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/trellis/game-ready/shadow.glb) |
 | Quantum | `trellis/game-ready/quantum.glb` | 6,458 | 481 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda (same file as game-ready/quantum.glb) | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [trellis/game-ready/quantum.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/trellis/game-ready/quantum.glb) |
+
+## Earlier TRELLIS (Hero and Lumina)
+
+These four GLBs are earlier TRELLIS Hero and Lumina character scans, copied unchanged from `/workspace/lightspace-3d/web/assets/models/` (the lightspace-3d tree itself was not modified). They were not on GitHub before this commit. They are rigged, but unlike the Coda game-ready Guardians they have no animation clips.
+
+| Name | File | Tris | Size | Source | Rigged | Raw download |
+|------|------|-----:|-----:|--------|--------|--------------|
+| Hero | `trellis-earlier/hero_trellis_rigged.glb` | 16,104 | 682 KB | TRELLIS (MIT), earlier Hero scan, rigged in Blender | Yes (82-bone, no animation clips) | [trellis-earlier/hero_trellis_rigged.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/trellis-earlier/hero_trellis_rigged.glb) |
+| Hero v5 | `trellis-earlier/hero_trellis_v5_rigged.glb` | 11,928 | 585 KB | TRELLIS (MIT), earlier Hero v5 scan, rigged in Blender | Yes (67-bone, no animation clips) | [trellis-earlier/hero_trellis_v5_rigged.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/trellis-earlier/hero_trellis_v5_rigged.glb) |
+| Lumina | `trellis-earlier/lumina_trellis_rigged.glb` | 12,103 | 597 KB | TRELLIS (MIT), earlier Lumina scan, rigged in Blender | Yes (72-bone, no animation clips) | [trellis-earlier/lumina_trellis_rigged.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/trellis-earlier/lumina_trellis_rigged.glb) |
+| Lumina v5 | `trellis-earlier/lumina_trellis_v5_rigged.glb` | 12,379 | 591 KB | TRELLIS (MIT), earlier Lumina v5 scan, rigged in Blender | Yes (73-bone, no animation clips) | [trellis-earlier/lumina_trellis_v5_rigged.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/trellis-earlier/lumina_trellis_v5_rigged.glb) |
 
 ## Previews and refs
 
