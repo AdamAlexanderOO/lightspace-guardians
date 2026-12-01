@@ -11,9 +11,9 @@ All files are **GLB** (glTF 2.0 binary), each well under GitHub's 100 MB file li
 | Folder | What it is |
 |--------|------------|
 | `v17/` | Raw local v17 creator meshes for all eight Guardians (~35k tris, 16-bone bind pose, no animation clips) |
-| `game-ready/` | The Coda production GLBs (`coda_*.glb`): rigged, with Attack / Idle / Run / Walk clips, meshopt-compressed. Storm, Shadow, and Quantum are TRELLIS-based; the other five are v17-based |
+| `game-ready/` | Rigged GLBs with Attack / Idle / Run / Walk clips, meshopt-compressed. Storm, Shadow, and Quantum are TRELLIS-based; the other five are v17-based. Re-bound on 1 Dec 2026 (fix24, see below); the first Coda production versions are in git history at commit `166dc24` |
 | `trellis/` | Raw TRELLIS meshes for Storm, Shadow, and Quantum (the three TRELLIS runs that finished) |
-| `trellis/game-ready/` | The same three, rigged and compressed for the Coda game (identical to `game-ready/storm.glb`, `game-ready/shadow.glb`, and `game-ready/quantum.glb`) |
+| `trellis/game-ready/` | The same three, rigged and compressed (fix24 re-bind, identical to `game-ready/storm.glb`, `game-ready/shadow.glb`, and `game-ready/quantum.glb`) |
 | `trellis-earlier/` | Earlier TRELLIS Hero and Lumina rigged scans (including v5), copied from lightspace-3d; not previously on GitHub. Rigged, no animation clips |
 | `previews/` | Front and three-quarter renders for every Guardian, TRELLIS comparison renders, and contact sheets |
 | `refs/` | Source reference photos and cropped key art |
@@ -26,6 +26,16 @@ All files are **GLB** (glTF 2.0 binary), each well under GitHub's 100 MB file li
 - Prefer `game-ready/` (or `trellis/game-ready/` for the TRELLIS three) for in-engine use. Prefer `v17/` or `trellis/` when you want the unmodified source mesh. The earlier Hero/Lumina files in `trellis-earlier/` are rigged in Blender but have no animation clips.
 
 Credits: [TRELLIS](https://github.com/microsoft/TRELLIS) (MIT, Microsoft) and [TripoSR](https://github.com/VAST-AI-Research/TripoSR) (MIT). See [CREDITS.md](CREDITS.md). No Meshy-generated GLBs are included.
+
+## Fix 24: re-bound skins (1 Dec 2026)
+
+The first game-ready files had three rigging faults that showed up as torn-off limb pieces and a broken walk (most visible close up, in Guardian Lab):
+
+1. **Facing.** Seven meshes faced +Z while the v16 Hero/Lumina skeleton faces -Z, so the skeleton walked backwards through the mesh (knees bending the wrong way, toes at the heel). Quantum already faced the right way.
+2. **Pose mismatch.** The skeleton is a narrow-footed T-pose; the meshes are A-pose with wider, forward feet. Copying weights from the v16 body by nearest point put many arm, shin and foot vertices on Hips/Spine, so those pieces stayed behind and stretched when the limbs moved.
+3. **Hard weights.** Seams between bones (Hips/UpLeg, Spine/Arm) had no blending and tore apart.
+
+`tools/rebind_fix24.mjs` fixes all three without touching geometry, UVs, textures or clip rotations. It detects facing from the feet and turns the bind if needed. It fits the skeleton's legs (two-bone IK to the mesh's feet) and arms (A-pose direction) to each mesh and makes that the bind/rest pose, then computes capsule-envelope weights (a loose coat outside a limb capsule stays on Hips/Spine), welds UV seams and smooths the weights. It also drops per-bone translation tracks (except Root/Hips) so clips keep the fitted proportions. Bone names and clip names are unchanged. The Coda site still ships its own earlier copies.
 
 ## v17 raw (all eight)
 
@@ -40,18 +50,18 @@ Credits: [TRELLIS](https://github.com/microsoft/TRELLIS) (MIT, Microsoft) and [T
 | Prism | `v17/prism.glb` | 35,000 | 2.00 MB | Local v17 creator (TripoSR MIT for depth) | Yes (16-bone bind pose, no animation clips) | [v17/prism.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/v17/prism.glb) |
 | Solenne | `v17/solenne.glb` | 34,998 | 1.90 MB | Local v17 creator (TripoSR MIT for depth) | Yes (16-bone bind pose, no animation clips) | [v17/solenne.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/v17/solenne.glb) |
 
-## Game-ready (Coda production, all eight)
+## Game-ready (all eight)
 
 | Name | File | Tris | Size | Source | Rigged | Raw download |
 |------|------|-----:|-----:|--------|--------|--------------|
-| Storm | `game-ready/storm.glb` | 16,790 | 875 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [game-ready/storm.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/storm.glb) |
-| Shadow | `game-ready/shadow.glb` | 12,411 | 733 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda | Yes (73-bone, clips: Attack, Idle, Run, Walk) | [game-ready/shadow.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/shadow.glb) |
-| Quantum | `game-ready/quantum.glb` | 6,458 | 481 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [game-ready/quantum.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/quantum.glb) |
-| Dusk | `game-ready/dusk.glb` | 26,250 | 493 KB | Local v17 creator, rigged and decimated for Coda | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [game-ready/dusk.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/dusk.glb) |
-| Nexus | `game-ready/nexus.glb` | 26,239 | 515 KB | Local v17 creator, rigged and decimated for Coda | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [game-ready/nexus.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/nexus.glb) |
-| Light | `game-ready/light.glb` | 26,249 | 453 KB | Local v17 creator, rigged and decimated for Coda | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [game-ready/light.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/light.glb) |
-| Prism | `game-ready/prism.glb` | 26,250 | 535 KB | Local v17 creator, rigged and decimated for Coda | Yes (73-bone, clips: Attack, Idle, Run, Walk) | [game-ready/prism.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/prism.glb) |
-| Solenne | `game-ready/solenne.glb` | 26,248 | 508 KB | Local v17 creator, rigged and decimated for Coda | Yes (73-bone, clips: Attack, Idle, Run, Walk) | [game-ready/solenne.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/solenne.glb) |
+| Storm | `game-ready/storm.glb` | 16,790 | 850 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [game-ready/storm.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/storm.glb) |
+| Shadow | `game-ready/shadow.glb` | 12,411 | 702 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda | Yes (73-bone, clips: Attack, Idle, Run, Walk) | [game-ready/shadow.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/shadow.glb) |
+| Quantum | `game-ready/quantum.glb` | 6,458 | 433 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [game-ready/quantum.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/quantum.glb) |
+| Dusk | `game-ready/dusk.glb` | 26,250 | 446 KB | Local v17 creator, rigged and decimated for Coda | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [game-ready/dusk.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/dusk.glb) |
+| Nexus | `game-ready/nexus.glb` | 26,239 | 466 KB | Local v17 creator, rigged and decimated for Coda | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [game-ready/nexus.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/nexus.glb) |
+| Light | `game-ready/light.glb` | 26,249 | 403 KB | Local v17 creator, rigged and decimated for Coda | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [game-ready/light.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/light.glb) |
+| Prism | `game-ready/prism.glb` | 26,250 | 478 KB | Local v17 creator, rigged and decimated for Coda | Yes (73-bone, clips: Attack, Idle, Run, Walk) | [game-ready/prism.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/prism.glb) |
+| Solenne | `game-ready/solenne.glb` | 26,248 | 456 KB | Local v17 creator, rigged and decimated for Coda | Yes (73-bone, clips: Attack, Idle, Run, Walk) | [game-ready/solenne.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/game-ready/solenne.glb) |
 
 ## TRELLIS raw (Storm, Shadow, Quantum)
 
@@ -65,9 +75,9 @@ Credits: [TRELLIS](https://github.com/microsoft/TRELLIS) (MIT, Microsoft) and [T
 
 | Name | File | Tris | Size | Source | Rigged | Raw download |
 |------|------|-----:|-----:|--------|--------|--------------|
-| Storm | `trellis/game-ready/storm.glb` | 16,790 | 875 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda (same file as game-ready/storm.glb) | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [trellis/game-ready/storm.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/trellis/game-ready/storm.glb) |
-| Shadow | `trellis/game-ready/shadow.glb` | 12,411 | 733 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda (same file as game-ready/shadow.glb) | Yes (73-bone, clips: Attack, Idle, Run, Walk) | [trellis/game-ready/shadow.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/trellis/game-ready/shadow.glb) |
-| Quantum | `trellis/game-ready/quantum.glb` | 6,458 | 481 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda (same file as game-ready/quantum.glb) | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [trellis/game-ready/quantum.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/trellis/game-ready/quantum.glb) |
+| Storm | `trellis/game-ready/storm.glb` | 16,790 | 850 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda (fix24, same file as game-ready/storm.glb) | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [trellis/game-ready/storm.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/trellis/game-ready/storm.glb) |
+| Shadow | `trellis/game-ready/shadow.glb` | 12,411 | 702 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda (fix24, same file as game-ready/shadow.glb) | Yes (73-bone, clips: Attack, Idle, Run, Walk) | [trellis/game-ready/shadow.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/trellis/game-ready/shadow.glb) |
+| Quantum | `trellis/game-ready/quantum.glb` | 6,458 | 433 KB | TRELLIS (MIT), rigged and meshopt-compressed for Coda (fix24, same file as game-ready/quantum.glb) | Yes (67-bone, clips: Attack, Idle, Run, Walk) | [trellis/game-ready/quantum.glb](https://raw.githubusercontent.com/AdamAlexanderOO/lightspace-guardians/main/trellis/game-ready/quantum.glb) |
 
 ## Earlier TRELLIS (Hero and Lumina)
 

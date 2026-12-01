@@ -13,3 +13,5 @@
 The local v17 “inside-out” creator code and models were built on the development box from Daniel Alexander's Guardian key art. They are not Meshy exports (Meshy's Storm model could not be downloaded on the free plan). No Meshy-generated GLBs are included in this repository.
 
 Reference images in `refs/` are derived from Daniel Alexander's Guardian key art.
+
+- `tools/rebind_fix24.mjs` (fix24 skin re-bind) uses [three.js](https://github.com/mrdoob/three.js) (MIT), [glTF Transform](https://github.com/donmccurdy/glTF-Transform) (MIT) and [meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT).
